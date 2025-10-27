@@ -287,7 +287,12 @@ function App() {
                     '& h1': { fontSize: '2rem', mt: 2, mb: 1 },
                     '& h2': { fontSize: '1.5rem', mt: 1.5, mb: 1 },
                     '& h3': { fontSize: '1.25rem', mt: 1.5, mb: 0.75 },
-                    '& p': { mb: 1, lineHeight: 1.6 },
+                    '& p': { mb: 1, lineHeight: 1.6, whiteSpace: 'pre-wrap' },
+                    '& br': {
+                      display: 'block',
+                      content: '""',
+                      marginTop: '0.5em'
+                    },
                     '& code': {
                       backgroundColor: darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)',
                       padding: '2px 6px',
@@ -315,6 +320,12 @@ function App() {
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={{
+                      br({ node, ...props }) {
+                        return <br {...props} />;
+                      },
+                      p({ node, children, ...props }) {
+                        return <p {...props}>{children}</p>;
+                      },
                       code({ node, inline, className, children, ...props }) {
                         const match = /language-(\w+)/.exec(className || '');
                         const language = match ? match[1] : '';
