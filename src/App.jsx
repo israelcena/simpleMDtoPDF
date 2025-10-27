@@ -187,7 +187,7 @@ function App() {
         <Box sx={{ flexGrow: 1, p: { xs: 2, md: 4 } }}>
           <Grid container spacing={3}>
             {/* Editor Section */}
-            <Grid item xs={12} md={6}>
+            <Grid item xs={12}>
               <Paper elevation={2} sx={{ p: 2 }}>
                 <Typography variant="h6" gutterBottom>
                   Editor
@@ -250,7 +250,7 @@ function App() {
 
                 <TextField
                   multiline
-                  rows={20}
+                  rows={28}
                   fullWidth
                   variant="outlined"
                   value={markdown}
@@ -260,6 +260,7 @@ function App() {
                     '& .MuiInputBase-root': {
                       fontFamily: '"Fira Code", "Courier New", monospace',
                       fontSize: '0.9rem',
+                      minHeight: '600px',
                     }
                   }}
                 />
@@ -267,7 +268,7 @@ function App() {
             </Grid>
 
             {/* Preview Section */}
-            <Grid item xs={12} md={6}>
+            <Grid item xs={12}>
               <Paper elevation={2} sx={{ p: 2 }}>
                 <Typography variant="h6" gutterBottom>
                   Preview
@@ -275,8 +276,14 @@ function App() {
                 <Box
                   ref={previewRef}
                   sx={{
-                    p: 2,
-                    minHeight: '500px',
+                    p: 3,
+                    minHeight: '400px',
+                    maxHeight: '600px',
+                    overflowY: 'auto',
+                    border: '1px solid',
+                    borderColor: darkMode ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.12)',
+                    borderRadius: '8px',
+                    backgroundColor: darkMode ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.02)',
                     '& h1': { fontSize: '2rem', mt: 2, mb: 1 },
                     '& h2': { fontSize: '1.5rem', mt: 1.5, mb: 1 },
                     '& h3': { fontSize: '1.25rem', mt: 1.5, mb: 0.75 },
