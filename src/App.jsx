@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { Highlight, themes } from 'prism-react-renderer';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
+import Swal from 'sweetalert2';
 import {
   CssBaseline,
   TextField,
@@ -114,6 +115,18 @@ function App() {
   };
 
   const handleDownloadPdf = async () => {
+    // Validate if markdown content is not empty
+    if (!markdown.trim()) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Conteúdo Vazio',
+        text: 'Não é possível gerar PDF sem conteúdo. Por favor, digite algo no editor primeiro.',
+        confirmButtonText: 'Entendi',
+        confirmButtonColor: '#1976d2',
+      });
+      return;
+    }
+
     if (previewRef.current) {
       setIsDownloading(true);
       try {
@@ -129,8 +142,24 @@ function App() {
         });
         pdf.addImage(imgData, 'PNG', 0, 0, canvas.width / 2, canvas.height / 2);
         pdf.save('markdown-document.pdf');
+
+        // Success notification
+        Swal.fire({
+          icon: 'success',
+          title: 'PDF Gerado!',
+          text: 'Seu documento foi baixado com sucesso.',
+          timer: 2000,
+          showConfirmButton: false,
+        });
       } catch (error) {
         console.error('Error generating PDF:', error);
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro ao Gerar PDF',
+          text: 'Ocorreu um erro ao gerar o PDF. Por favor, tente novamente.',
+          confirmButtonText: 'OK',
+          confirmButtonColor: '#1976d2',
+        });
       } finally {
         setIsDownloading(false);
       }
